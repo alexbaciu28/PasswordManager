@@ -11,7 +11,7 @@ int main() {
     std::cout << "Enter master password: ";
     std::cin >> masterPassword;
 
-    std::string key = sha256(masterPassword);
+    std::string key = masterPassword;
 
     if (!fileExists("../data/master.hash")) {
         std::cout << "Setting up new vault...\n";
