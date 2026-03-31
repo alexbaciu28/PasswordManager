@@ -1,0 +1,28 @@
+#include "crypto.h"
+#include <openssl/sha.h>
+#include <openssl/evp.h>
+#include <iomanip>
+#include <sstream>
+
+std::string sha256(const std::string& input) {
+    unsigned char hash[SHA256_DIGEST_LENGTH];
+    SHA256((unsigned char*)input.c_str(), input.size(), hash);
+
+    std::stringstream ss;
+    for (int i = 0; i < SHA256_DIGEST_LENGTH; i++)
+        ss << std::hex << std::setw(2) << std::setfill('0') << (int)hash[i];
+
+    return ss.str();
+}
+
+// VERY simplified encryption (for demo purposes)
+std::string encrypt(const std::string& data, const std::string& key) {
+    std::string result = data;
+    for (size_t i = 0; i < data.size(); i++)
+        result[i] ^= key[i % key.size()];
+    return result;
+}
+
+std::string decrypt(const std::string& data, const std::string& key) {
+    return encrypt(data, key); // XOR is symmetric
+}
